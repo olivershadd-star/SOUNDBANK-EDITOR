@@ -70,6 +70,6 @@ python tools/prepare_model.py   # downloads the model into models/
 python main.py
 ```
 
-To publish a new version: on GitHub, Releases → Draft a new release → new tag such as `v1.0.1` → Publish. GitHub Actions builds the zip and attaches it to that release (about 10 minutes).
+To publish a new version, change `__version__` in `anks_sorter/__init__.py` and push to main. GitHub Actions then builds the zip and publishes the release (about 10 minutes).
 
 The word lists live in `anks_sorter/naming.py`, and the AI descriptions and thresholds live in `anks_sorter/classifier.py`.
