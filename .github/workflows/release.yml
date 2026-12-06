@@ -1,0 +1,55 @@
+name: Build Windows release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller huggingface_hub tokenizers
+
+      - name: Set version from tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart("v")
+          Set-Content anks_sorter/__init__.py "__version__ = `"$v`""
+
+      - name: Download and prepare the AI model
+        run: python tools/prepare_model.py
+
+      - name: Smoke test
+        run: python tools/smoke_test.py
+
+      - name: Build exe
+        run: pyinstaller --noconfirm --windowed --name "Soundbank Editor" --add-data "models;models" main.py
+
+      - name: Zip
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}"
+          if (-not $v.StartsWith("v")) { $v = "dev" }
+          Copy-Item README.md "dist/Soundbank Editor/README.md"
+          Compress-Archive -Path "dist/Soundbank Editor" -DestinationPath "Soundbank-Editor-$v-Windows.zip"
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Soundbank-Editor-*-Windows.zip
+          name: Soundbank Editor ${{ github.ref_name }}
