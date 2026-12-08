@@ -73,3 +73,9 @@ python main.py
 To publish a new version, change `__version__` in `anks_sorter/__init__.py` and push to main. GitHub Actions then builds the zip and publishes the release (about 10 minutes).
 
 The word lists live in `anks_sorter/naming.py`, and the AI descriptions and thresholds live in `anks_sorter/classifier.py`.
+
+## Attribution / Paternité
+
+**Aniki Shad / ANKS Labs — SOUNDBANK-EDITOR.** Si vous réutilisez les contributions originales d'ANKS Labs lorsque la licence le permet, merci de citer leur auteur et [le projet source](https://github.com/olivershadd-star/SOUNDBANK-EDITOR). Respectez les licences et crédits des tiers. Cette mention ne change pas la licence du dépôt.
+
+If you reuse original ANKS Labs contributions where permitted, please credit **Aniki Shad / ANKS Labs** and link to the original project. Preserve third-party notices and applicable licences. This notice does not grant additional rights or change the project's licence.
